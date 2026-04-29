@@ -1,0 +1,43 @@
+function computePolkadotScore(angelica) {
+  const lines = angelica.split("\n");
+
+  let lipStart = Infinity;
+  let lipEnd = -Infinity;
+  let pupilChars = 0;
+
+  // Find lips and pupils
+  for (const line of lines) {
+    for (let i = 0; i < line.length; i++) {
+      const ch = line[i];
+
+      // Lips are represented by ( and )
+      if (ch === "(" || ch === ")") {
+        lipStart = Math.min(lipStart, i);
+        lipEnd = Math.max(lipEnd, i);
+      }
+
+      // Pupils are represented by @
+      if (ch === "@") {
+        pupilChars++;
+      }
+    }
+  }
+
+  let inside = 0;
+  let outside = 0;
+
+  // Count polkadots
+  for (const line of lines) {
+    for (let i = 0; i < line.length; i++) {
+      if (line[i] === "o" || line[i] === "0") {
+        if (i >= lipStart && i <= lipEnd) {
+          inside++;
+        } else {
+          outside++;
+        }
+      }
+    }
+  }
+
+  return outside + inside * pupilChars;
+}  
